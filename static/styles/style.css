@@ -1,0 +1,218 @@
+:root {
+    --main-color: black;
+    --secondary-color: white;
+    
+
+  }
+img{
+    width: 30%;
+    height: 50%;
+}
+
+*{
+    font-family: Funnel Display;
+}
+
+body, html {
+    display: flex;
+    background-color: var(--secondary-color);
+    margin: 0;
+}
+
+#nav-bar {
+    float: left;
+    left: 0px;
+    width: 20rem;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    text-align: start;
+    font-weight: 500;
+    background-color: var(--main-color);
+}
+
+#nav-bar ul{
+    list-style: none;
+}
+
+#nav-bar a {
+    color: var(--secondary-color);
+    border-radius: 5px;
+    min-width: 10px;
+    text-decoration: none;
+}
+
+#nav-bar a:hover {
+    color: var(--main-color);
+    background-color: var(--secondary-color);
+    padding: 1.2vh 20%;
+
+    cursor: pointer;
+}
+
+#nav-bar #account{
+    text-align: start;
+    border: 4px var(--second-color);
+    justify-self: start;
+}
+
+#nav-bar #account p {
+    margin-left: 2cqmax;
+    margin-bottom: 2px;
+}
+
+#nav-bar #account #username {
+    margin-left: 40px;
+    margin-bottom: 60px;
+    opacity: 0.3;
+}
+
+#nav-bar ul i{
+    margin-right: 10px;
+}
+#nav-bar ul li{
+    color: var(--secondary-color);
+    margin: 20px;
+}
+#nav-bar #log-out {
+    text-decoration: underline;
+    margin-top: 50vh;
+}
+.nav-img{
+    flex-grow: 1; 
+    display: flex;
+    justify-content: center;
+}
+.img1{
+    width:30%; 
+    height: fit-content;
+}
+.row table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    margin-left: 0px;
+} 
+
+.row th, .tabla1 td {
+    border-bottom: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+table tr td{
+    vertical-align: middle;
+}
+
+td button{
+    margin: 5px;
+}
+
+td button i{
+    font-size: 20px;
+}
+
+
+.modal-header{
+    background: var(--main-color);
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+.modal-body form {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0;
+}
+
+.modal-body form .imgholder{
+    width: 200px;
+    height: 200px;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.imgholder .upload{
+    position: absolute;
+    bottom: 0;
+    left: 10;
+    width: 100%;
+    height: 100px;
+    background: rgba(0,0,0,0.3);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.upload i{
+    color: #fff;
+    font-size: 35px;
+}
+
+.imgholder:hover .upload{
+    display: flex;
+}
+
+.imgholder .upload input{
+    display: none;
+}
+
+.modal-body form .inputField{
+    flex-basis: 68%;
+    border-left: 5px groove var(--main-color);
+    padding-left: 20px;
+}
+
+form .inputField > div{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+form .inputField > div label{
+    font-size: 20px;
+    font-weight: 500;
+}
+
+#userForm form .inputField > div label::after{
+    content: "*";
+    color: red;
+}
+
+form .inputField > div input{
+    width: 75%;
+    padding: 10px;
+    border: none;
+    outline: none;
+    background: transparent;
+    border-bottom: 2px solid var(--main-color);
+}
+
+.modal-footer .submit{
+    font-size: 18px;
+}
+
+
+#readData form .inputField > div input{
+    color: var(--main-color);
+    font-size: 18px;
+}
+
+.container {
+    margin-top: 25px;
+}
+
+.clothes_img {
+    width: 20px;
+    height: auto;
+}
+
+.del_button {
+    color: var(--main-color);
+    text-decoration: none;
+}

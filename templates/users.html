@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<link>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename = 'styles/style.css') }}">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="{{ url_for('static', filename = 'assets/Bershka.svg') }}" type="image/svg">
+
+    <!--Bootstrap 5 icons CDN-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <title>Bershka My Admin</title>
+</head>
+<body>
+    <!-- Customer Page -->
+    <header>
+        <nav id="nav-bar">
+            <ul>
+                <li id="account"><p><i class="bi bi-file-person"></i></i>{{ user_c.name }}</p><p id="username">{{ user_c.name }}</p></li>
+                <li><a href="{{ url_for('products') }}"><i class="bi bi-bar-chart-line"></i>Products</a></li>
+                <li><a href="{{ url_for('sales')}}"><i class="bi bi-receipt-cutoff"></i></i>Sales</a></li>
+                <li><a href="{{ url_for('purchases')}}"><i class="bi bi-cart-fill"></i>Purchases</a></li>
+                <li><a href="{{ url_for('customers')}}"><i class="bi bi-people"></i>Customers</a></li>
+                <li><a href="{{ url_for('reports')}}"><i class="bi bi-file-bar-graph"></i>Reports</a></li>
+                <li><a href="{{ url_for('users')}}"><i class="bi bi-person-circle"></i>Users</a></li>
+                <li id="log-out"><a href="{{ url_for('login')}}">Log Out</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <main class="nav-img">
+            <img class="img1" src="{{ url_for('static', filename = 'assets/Bershka.svg') }}">
+        </main>
+        <section class="p-3">
+
+        <div class="row">
+            <div class="col-12">
+                <button class="btn btn-dark newUser" data-bs-toggle="modal" data-bs-target="#userForm">New User <i class="bi bi-person-circle"></i></button>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <table class="table table-striped table-hover mt-3 text-center table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone Number</th>
+                            <th>Role</th>
+                            <th>Access</th>
+                            <th>Actions</th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody id="data">
+                    {% for user in users %}
+                        <tr>
+                            <td> {{ user.name }} </td>
+                            <td> {{ user.email }} </td>
+                            <td> {{ user.phone }} </td>
+                            <td> {{ user.role }} </td>
+                            <td> {{ user.access }} </td>
+                            <td>
+                                <form method="PUT" action="{{ url_for('customers') }}">
+                                    <button type="submit"><i class="bi bi-pencil-square"></i></button>
+                                </form>
+                                <a class="del_button" href="{{ url_for('user_delete', id=user.id) }}"><i class="bi bi-trash"></i></a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!--Modal Form-->
+    <div class="modal fade" id="userForm">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h4 class="modal-title">Fill the Form</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <form method="POST" action="{{ url_for('users') }}" id="myForm">
+
+                        <div class="inputField">
+                            <div>
+                                <label for="Name">Name:</label>
+                                <input type="text" name="name" id="name" required>
+                            </div>
+                            <div>
+                                <label for="Email">Email:</label>
+                                <input type="email" name="email" id="email" required>
+                            </div>
+                            <div>
+                                <label for="Phone Number">Phone Number:</label>
+                                <input type="text" name="phone_number" id="phone" minlength="11" maxlength="11" required>
+                            </div>
+                            <div>
+                                <label for="Role">Role:</label>
+                                <input type="role" name="role" id="role" required>
+                            </div>
+                            <div>
+                                <label for="Password">Password:</label>
+                                <input type="password" name="password" id="password" required>
+                            </div>
+                            <div>
+                                <label for="Access">Access:</label>
+                                <h4 for="Admin">Admin</h4>
+                                <input type="radio" id="admin" name="access" value="Admin">
+                                <h4 for="Employee">Employee</h4>
+                                <input type="radio" id="employee" name="access" value="Emplooyee">
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" form="myForm" class="btn btn-dark submit">Submit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Read Data Modal-->
+    <div class="modal fade" id="readData">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h4 class="modal-title">Profile</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <form action="#" id="myForm">
+                        <div class="inputField">
+                            <div>
+                                <label for="name">Name:</label>
+                                <input type="text" name="name" id="showName" disabled>
+                            </div>
+                            <div>
+                                <label for="Age">Age:</label>
+                                <input type="number" name="age" id="showAge" disabled>
+                            </div>
+                            <div>
+                                <label for="Phone Number">Phone Number:</label>
+                                <input type="text" name="phone_number" id="showPhone" disabled>
+                            </div>
+                            <div>
+                                <label for="email">Email:</label>
+                                <input type="email" name="email" id="showEmail" disabled>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <!-- <script src="index.js"></script> -->
+  </body>
+</html>

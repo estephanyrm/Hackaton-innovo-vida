@@ -1,0 +1,6 @@
+Flask
+Flask-Migrate
+Flask-Login
+psycopg2
+xlwt
+python-dotenv
