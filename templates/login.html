@@ -20,6 +20,12 @@
             <img class="login-logo" src="{{ url_for('static', filename = 'assets/Bershka.svg') }}" alt="Bershka Logo">
             <h3 class="login-title mb-4">Admin Panel</h3>
             
+            {% with mensajes = get_flashed_messages() %}
+                {% for mensaje in mensajes %}
+                <div class="alert alert-danger py-2" role="alert">{{ mensaje }}</div>
+                {% endfor %}
+            {% endwith %}
+
             <form id="loginForm" method="POST" action="{{ url_for('login') }}">
                 <div class="mb-3">
                     <label for="email" class="form-label">Email</label>

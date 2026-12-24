@@ -59,12 +59,13 @@ def load_user(user_id):
 def login():
     if request.method == 'POST':
         email = request.form.get("email")
-        password_hash = request.form.get("password")
+        password = request.form.get("password") or ""
         user = User.query.filter_by(email=email).first()
-        if user.name == 'Admin' or user.password_hash == password_hash:
+        if user is not None and user.check_password(password):
             session["email"] = email
             login_user(user)
             return redirect(url_for('products'))
+        flash('Correo o contraseña incorrectos')
     return render_template('login.html')
 
 #logout
@@ -94,6 +95,7 @@ def sales():
 
 #Purchases route
 @app.route('/purchases', methods = ['GET', 'POST', 'PUT'])
+@login_required
 def purchases():
     all_purchases = Purchase.query.all()
     if request.method == "POST":
@@ -127,6 +129,7 @@ def customers():
 #Products route
 @app.route('/')
 @app.route('/products', methods = ['GET', 'POST', 'DELETE'])
+@login_required
 def products():
     all_products = Product.query.order_by('id')
     if request.method == "POST":
@@ -141,16 +144,19 @@ def products():
         db.session.commit()      
     return render_template('product.html', products = all_products, user = current_user)
 @app.route('/product-delete/<int:id>')
+@login_required
 def product_delete(id):
     product = Product.query.get(id)
     db.session.delete(product)
     db.session.commit()
     return redirect(url_for('products'))  
 @app.route('/reports')
+@login_required
 def reports():
     return render_template('reports.html', user = current_user)
 
 @app.route('/user', methods = ['GET', 'POST','PUT'])
+@login_required
 def users():
     users = User.query.all()
     if request.method == 'POST':
@@ -166,6 +172,7 @@ def users():
         db.session.commit()
     return render_template('users.html', users = users ,user_c = current_user)
 @app.route('/user-delete/<int:id>')
+@login_required
 def user_delete(id):
     user = User.query.get(id)
     db.session.delete(user)
@@ -173,6 +180,7 @@ def user_delete(id):
     return redirect(url_for('users'))
 
 @app.route('/sale-delete/<int:id>')
+@login_required
 def sale_delete(id):
     sale = Sale.query.get(id)
     db.session.delete(sale)
@@ -180,6 +188,7 @@ def sale_delete(id):
     return redirect(url_for('sales'))
 
 @app.route('/purchase-delete/<int:id>')
+@login_required
 def purchase_delete(id):
     purchase = Purchase.query.get(id)
     db.session.delete(purchase)
@@ -187,6 +196,7 @@ def purchase_delete(id):
     return redirect(url_for('purchases'))
 
 @app.route('/customer-delete/<int:id>')
+@login_required
 def customer_delete(id):
     customer = Customer.query.get(id)
     db.session.delete(customer)
@@ -196,6 +206,7 @@ def customer_delete(id):
 # Agregar customers a diccionario
 
 @app.route('/download_csv/report/excel')
+@login_required
 def download_report():
     conn = psycopg2.connect(
         dbname='mvp',
