@@ -51,27 +51,23 @@
                         <tbody id="data">
                             <tr>
                                 <td>Stock Report</td>
-                                <td><a href="{{ url_for('download_report') }}"><i class="bi bi-cloud-arrow-down"></i></a></td>
+                                <td><a href="{{ url_for('download_report', report='stock') }}" aria-label="Descargar Stock Report"><i class="bi bi-cloud-arrow-down"></i></a></td>
                             </tr>
                             <tr>
                                 <td>Sales Report</td>
-                                <td><a href="{{ url_for('download_report') }}"><i class="bi bi-cloud-arrow-down"></i></a></td>
+                                <td><a href="{{ url_for('download_report', report='sales') }}" aria-label="Descargar Sales Report"><i class="bi bi-cloud-arrow-down"></i></a></td>
                             </tr>
                             <tr>
                                 <td>Purchases Report</td>
-                                <td><a href="{{ url_for('download_report') }}"><i class="bi bi-cloud-arrow-down"></i></a></td>
+                                <td><a href="{{ url_for('download_report', report='purchases') }}" aria-label="Descargar Purchases Report"><i class="bi bi-cloud-arrow-down"></i></a></td>
                             </tr>
                             <tr>
                                 <td>Customer Report</td>
-                                <td><a href="{{ url_for('download_report') }}"><i class="bi bi-cloud-arrow-down"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>Stock Report</td>
-                                <td><a href="{{ url_for('download_report') }}"><i class="bi bi-cloud-arrow-down"></i></a></td>
+                                <td><a href="{{ url_for('download_report', report='customers') }}" aria-label="Descargar Customer Report"><i class="bi bi-cloud-arrow-down"></i></a></td>
                             </tr>
                             <tr>
                                 <td>Supplier Report</td>
-                                <td><a href="{{ url_for('download_report') }}"><i class="bi bi-cloud-arrow-down"></i></a></td>
+                                <td><a href="{{ url_for('download_report', report='suppliers') }}" aria-label="Descargar Supplier Report"><i class="bi bi-cloud-arrow-down"></i></a></td>
                             </tr>
                         </tbody>
                     </table>

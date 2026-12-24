@@ -134,7 +134,7 @@ db.session.commit()
 exit()
 ```
 
-> Nota: en el código actual, si el usuario tiene `name='Admin'`, el login lo deja pasar sin validar la contraseña.
+> La contraseña se guarda cifrada con `set_password` y el login la valida con `check_password`. Con este ejemplo inicias sesión con `admin@test.com` y `1234`; cámbiala si vas a usar la app fuera de tu equipo.
 
 ### 9. Correr la aplicación
 
