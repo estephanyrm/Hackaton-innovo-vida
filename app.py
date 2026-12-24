@@ -1,8 +1,7 @@
 #Import dependencies
-from flask import Flask, render_template,url_for,session,request,redirect,flash, Response
+from flask import Flask, render_template,url_for,session,request,redirect,flash, Response, abort
 from flask_migrate import Migrate
 from flask_login import LoginManager, login_user, logout_user, login_required, UserMixin,current_user
-import psycopg2
 import io
 import xlwt
 import datetime
@@ -205,51 +204,63 @@ def customer_delete(id):
 
 # Agregar customers a diccionario
 
-@app.route('/download_csv/report/excel')
+#Reportes en Excel: cada fila de la página de reportes descarga uno de estos
+def _nombres(modelo):
+    return {fila.id: fila.name for fila in modelo.query.all()}
+
+def _reporte_stock():
+    filas = [[p.id, p.name, p.category, p.price, p.quantity, 'Activo' if p.status else 'Inactivo']
+             for p in Product.query.order_by(Product.id).all()]
+    return ['ID', 'Producto', 'Categoría', 'Precio', 'Cantidad', 'Estado'], filas
+
+def _reporte_ventas():
+    clientes = _nombres(Customer)
+    filas = [[v.id, v.item, v.category, v.price, v.date, clientes.get(v.customer_id, '')]
+             for v in Sale.query.order_by(Sale.id).all()]
+    return ['ID', 'Artículo', 'Categoría', 'Precio', 'Fecha', 'Cliente'], filas
+
+def _reporte_compras():
+    proveedores = _nombres(Supplier)
+    filas = [[c.id, c.item, c.quantity, c.date, proveedores.get(c.supplier_id, '')]
+             for c in Purchase.query.order_by(Purchase.id).all()]
+    return ['ID', 'Artículo', 'Cantidad', 'Fecha', 'Proveedor'], filas
+
+def _reporte_personas(modelo):
+    filas = [[x.id, x.name, x.age, x.phone, x.email] for x in modelo.query.order_by(modelo.id).all()]
+    return ['ID', 'Nombre', 'Edad', 'Teléfono', 'Email'], filas
+
+REPORTES = {
+    'stock': ('Inventario', _reporte_stock),
+    'sales': ('Ventas', _reporte_ventas),
+    'purchases': ('Compras', _reporte_compras),
+    'customers': ('Clientes', lambda: _reporte_personas(Customer)),
+    'suppliers': ('Proveedores', lambda: _reporte_personas(Supplier)),
+}
+
+@app.route('/reports/download/<report>')
 @login_required
-def download_report():
-    conn = psycopg2.connect(
-        dbname='mvp',
-        use='postgres',
-        password='2007',
-        host='localhost',
-        port="5000"
-    )
+def download_report(report):
+    if report not in REPORTES:
+        abort(404)
+    titulo, generar = REPORTES[report]
+    encabezados, filas = generar()
 
-    curr = conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
-    curr.execute("SELECT * FROM voting")
-    result = curr.fetchall()
-    #for row in result:
-        #print(row)
+    workbook = xlwt.Workbook(encoding='utf-8')
+    hoja = workbook.add_sheet(titulo)
+    negrita = xlwt.easyxf('font: bold on')
+    for col, encabezado in enumerate(encabezados):
+        hoja.write(0, col, encabezado, negrita)
+        hoja.col(col).width = 256 * 18
+    for i, fila in enumerate(filas, start=1):
+        for col, valor in enumerate(fila):
+            hoja.write(i, col, '' if valor is None else valor)
 
-        #output in bytes
     output = io.BytesIO()
-        #create WorkBook object
-    workbook = xlwt.Workbook()
-        #add sheet
-    sh = workbook.add_sheet('Power Rankings Report')
-
-        #add headers
-    sh.write(0, 0, 'ID')
-    sh.write(0, 1, 'Name')
-    sh.write(0, 2, 'Age')
-    sh.write(0, 3, 'Phone')
-    sh.write(0, 4, 'email')
-
-    id = 0
-    for row in result:
-        sh.write(id+1,0, str(row['id']))
-        sh.write(id+1,1, row['ID'])
-        sh.write(id+1,2, row['Name'])
-        sh.write(id+1,3, row['Age'])
-        sh.write(id+1,4, row['Phone'])
-        sh.write(id+1,5, row['email'])
-        id += 1
-
     workbook.save(output)
     output.seek(0)
-
-    return Response(output, mimetype="application/ms-excel", headers={"Content-Disposition":"attachment;filename=power_rankings.xls"})
+    nombre = f"reporte_{report}_{datetime.date.today().isoformat()}.xls"
+    return Response(output, mimetype="application/vnd.ms-excel",
+                    headers={"Content-Disposition": f"attachment; filename={nombre}"})
 
 #Auth for run
 if __name__ == "__main__":
